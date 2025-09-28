@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ quiz.title }}</h2>
+<form id="quizForm" method="POST">
+    {% for q in quiz.questions %}
+        <p><strong>{{ loop.index }}. {{ q.text }}</strong></p>
+        <input type="radio" name="q{{ q.id }}" value="{{ q.option1 }}"> {{ q.option1 }}<br>
+        <input type="radio" name="q{{ q.id }}" value="{{ q.option2 }}"> {{ q.option2 }}<br>
+        <input type="radio" name="q{{ q.id }}" value="{{ q.option3 }}"> {{ q.option3 }}<br>
+        <input type="radio" name="q{{ q.id }}" value="{{ q.option4 }}"> {{ q.option4 }}<br>
+        <hr>
+    {% endfor %}
+
+    <!-- Warning message -->
+    <div id="warningMessage" style="color: red; display: none; font-weight: bold; margin-bottom: 10px;">
+        ⚠️ Please answer all questions before submitting.
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    let questions = document.querySelectorAll("form p"); // each question has <p>
+    let total = questions.length;
+    let answered = 0;
+
+    questions.forEach((_, index) => {
+        let radios = document.querySelectorAll(`input[name="q${index+1}"]`);
+        let checked = Array.from(radios).some(r => r.checked);
+        if (checked) answered++;
+    });
+
+    if (answered < total) {
+        event.preventDefault();
+        document.getElementById("warningMessage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+});
+</script>
+{% endblock %}

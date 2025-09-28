@@ -1,0 +1,18 @@
+body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  h1, h5 {
+    color: #333;
+  }
+  
+  .quiz-card {
+    border-radius: 15px;
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .quiz-card:hover {
+    transform: translateY(-5px);
+  }
+  

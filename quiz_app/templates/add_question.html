@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Question to {{ quiz.title }}</h2>
+<form method="POST">
+    <label>Question:</label>
+    <input type="text" name="text"><br>
+    <label>Option 1:</label>
+    <input type="text" name="option1"><br>
+    <label>Option 2:</label>
+    <input type="text" name="option2"><br>
+    <label>Option 3:</label>
+    <input type="text" name="option3"><br>
+    <label>Option 4:</label>
+    <input type="text" name="option4"><br>
+    <label>Correct Answer:</label>
+    <input type="text" name="answer"><br>
+    <button type="submit">Add</button>
+</form>
+{% endblock %}
